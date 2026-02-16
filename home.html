@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sai Usa | To-Do App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <h1 class="title">Todo List</h1>
+            <div class="date-selector">
+                <span id="currentDate">21st Feb, 2025</span>
+                <svg class="dropdown-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="search-container">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <circle cx="9" cy="9" r="6" stroke="#999" stroke-width="2" />
+                    <path d="M14 14L18 18" stroke="#999" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <input type="text" id="searchInput" placeholder="Search List" />
+            </div>
+            <button id="addNewBtn" class="add-new-btn">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M10 5V15M5 10H15" stroke="white" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                Add New List
+            </button>
+            <div class="user-avatar">👤</div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" data-tab="active">Active Task</button>
+            <button class="tab" data-tab="completed">Completed</button>
+        </div>
+
+        <!-- Task Grid -->
+        <div id="taskGrid" class="task-grid">
+            <!-- Task cards will be inserted here -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state-message">
+            No tasks yet. Click "Add New List" to create one! 🎯
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New List</h2>
+                <button class="close-btn" id="closeModal">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+            <p class="modal-description">Lorem ipsum has been the industry's standard dummy text ever since the 1500s.
+            </p>
+
+            <form id="taskForm">
+                <div class="form-group">
+                    <input type="text" id="taskName" placeholder="Task Name*" required />
+                </div>
+
+                <div class="form-group">
+                    <input type="date" id="dueDate" placeholder="Due Date" />
+                </div>
+
+                <div class="form-group">
+                    <input type="time" id="dueTime" value="09:00" />
+                </div>
+
+                <div class="form-group">
+                    <textarea id="taskDescription" placeholder="Description" rows="4"></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="cancel-btn" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="submit-btn">Add New</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
